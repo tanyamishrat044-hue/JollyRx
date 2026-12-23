@@ -1,0 +1,19 @@
+/* Reconstructed theme selectors; inspect the actual storefront before deploying. */
+[data-zs-product-price],
+[data-zs-selling-price],
+[data-zs-product-old-price],
+.theme-product-price,
+.theme-product-prices,
+[data-zs-add-to-cart],
+.theme-product-add-to-cart,
+.theme-add-to-cart,
+.product-card-add-to-cart-btn,
+[data-zs-cart-icon],
+.theme-cart-icon,
+a[data-zc-cart-link],
+a[href="/cart"] { display: none !important; }
+
+.jrx-rfq-button { cursor: pointer; padding: .65rem 1rem; }
+.jrx-rfq-dialog { width: min(700px, 90vw); padding: 1rem; border: 0; border-radius: 12px; }
+.jrx-rfq-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.jrx-rfq-dialog iframe { width: 100%; height: 70vh; border: 0; }

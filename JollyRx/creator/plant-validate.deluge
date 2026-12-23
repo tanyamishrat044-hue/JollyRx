@@ -1,0 +1,6 @@
+// Plant Vault: On Validate. Verify field link names in the actual Creator app.
+if(input.MOQ == null || input.MOQ <= 0)
+{
+    alert "Minimum Order Quantity must be greater than zero.";
+    cancel submit;
+}

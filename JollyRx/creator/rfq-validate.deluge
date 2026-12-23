@@ -1,0 +1,16 @@
+// RFQ Inquiries: On Validate. Never trust an externally provided lookup value.
+if(input.Target_Quantity == null || input.Target_Quantity <= 0)
+{
+    alert "Target Quantity must be greater than zero.";
+    cancel submit;
+}
+matchingPlant = Plant_Vault[Masked_Node_ID == input.masked_node_id && Active == true];
+if(matchingPlant.count() != 1)
+{
+    alert "Invalid or inactive Masked Node ID";
+    cancel submit;
+}
+else
+{
+    input.linked_plant = matchingPlant.ID;
+}

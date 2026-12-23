@@ -1,0 +1,17 @@
+// RFQ Inquiries: On Load. Reconstructed from the coding-task reference.
+if(input.masked_node_id != null && input.masked_node_id != "")
+{
+    matchingPlant = Plant_Vault[Masked_Node_ID == input.masked_node_id && Active == true];
+    if(matchingPlant.count() == 1)
+    {
+        input.linked_plant = matchingPlant.ID;
+    }
+}
+else if(input.linked_plant != null)
+{
+    plant = Plant_Vault[ID == input.linked_plant && Active == true];
+    if(plant.count() == 1)
+    {
+        input.masked_node_id = plant.Masked_Node_ID;
+    }
+}

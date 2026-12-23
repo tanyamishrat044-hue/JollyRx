@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JollyRx | Portfolio demo</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><span class="brand">JollyRx</span><span>Portfolio simulation</span></header>
+<main>
+<section class="intro"><p class="eyebrow">B2B manufacturing catalogue</p><h1>Explore manufacturing capabilities.</h1><p>Request a quotation using anonymous manufacturing node IDs.</p><aside>Demo only: all records are synthetic. No request is sent or stored, and this is not the hosted Zoho application.</aside></section>
+<section aria-label="Catalogue" class="catalog" id="catalog"></section>
+<section class="note"><h2>How the original workflow works</h2><p>Masked catalogue ID → RFQ form → active plant validation → private plant lookup → internal inquiry.</p></section>
+</main>
+<dialog id="rfq" aria-labelledby="quoteTitle">
+<form id="quoteForm">
+<div class="dialog-top"><h2 id="quoteTitle">Request a quote</h2><button type="button" id="close" aria-label="Close dialog">×</button></div>
+<p>Simulated RFQ for a synthetic manufacturing node.</p>
+<label>Masked node ID<input name="node" id="node" required readonly></label>
+<label>Target quantity<input name="quantity" type="number" min="1" step="1" required placeholder="1000"></label>
+<button type="submit">Validate demo request</button>
+<p id="result" role="status" aria-live="polite"></p>
+</form>
+</dialog>
+<footer>JollyRx · Source reference and standalone demo</footer>
+<script src="../commerce/rfq-utils.js"></script><script src="demo.js"></script>
+</body></html>
