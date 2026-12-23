@@ -1,157 +1,86 @@
-# JollyRx — B2B Pharmaceutical Manufacturing Prototype
+# JollyRx — B2B Pharmaceutical Catalogue & RFQ Workflow
 
-**Live Demo:** [Open JollyRx Website](https://tanyamishrat044-hue.github.io/JollyRx/)
+A portfolio demonstration of a B2B pharmaceutical plant catalogue and Request for Quotation (RFQ) workflow, built with HTML, CSS, JavaScript, Zoho Creator and GitHub Pages.
+
+**Live Demo:** [Open JollyRx](https://tanyamishrat044-hue.github.io/JollyRx/)
 
 **Source Code:** [View GitHub Repository](https://github.com/tanyamishrat044-hue/JollyRx)
 
-JollyRx is a portfolio project demonstrating a B2B pharmaceutical manufacturing catalogue and request-for-quotation (RFQ) workflow. It explores how buyers can discover manufacturing capabilities and submit quotation requests without displaying confidential plant identities on the public catalogue.
+---
 
-> **Project Status:** The GitHub Pages portfolio demo is live. Its Request Quote workflow opens an embedded Zoho Creator form, and a test submission from the hosted demo was verified in the connected Creator application. This is a reconstructed portfolio demo, not the restored original Zoho Commerce storefront.
+## Project Overview
+
+JollyRx is a B2B pharmaceutical manufacturing prototype designed to demonstrate a catalogue-based product discovery and quotation request process.
+
+The original prototype used **Zoho Commerce for the storefront** and **Zoho Creator for the internal plant catalogue and RFQ workflow**.
+
+After the original Zoho Commerce storefront became unavailable following the trial/session period, a separate portfolio frontend was created and deployed through GitHub Pages to keep the project accessible for demonstration.
+
+The current demo retains the catalogue presentation and connects the Request Quote flow to the Zoho Creator RFQ form.
+
+## Project Status
+
+- **Portfolio frontend:** Live on GitHub Pages.
+- **RFQ integration:** A test submission from the live demo was verified in Zoho Creator.
+- **Original Zoho Commerce storefront:** Currently unavailable.
+- **Current implementation:** A demonstration frontend, not a restored copy of the original Zoho Commerce storefront.
+- **Production status:** Portfolio demonstration only; not presented as a production-ready pharmaceutical commerce platform.
 
 ## Problem Statement
 
-B2B pharmaceutical buyers need a way to identify relevant manufacturing capabilities and request quotations while protecting internal plant identities and confidential business information.
+B2B pharmaceutical procurement often requires more than a conventional product listing. Buyers may need to identify a product, reference an internal catalogue identifier and submit a quotation request for further processing.
 
-A conventional retail shopping flow with public prices and cart controls may not be appropriate for manufacturing businesses that require quotation-based enquiries.
+JollyRx demonstrates a simple workflow for this process:
 
-## Features
+1. Browse a sample B2B catalogue.
+2. Identify a product using its masked node ID.
+3. Select **Request Quote**.
+4. Open the connected Zoho Creator RFQ form.
+5. Submit a quotation request for recording in the connected Creator application.
 
-- **Masked Plant Catalogue:** Displays sample manufacturing nodes and public-facing manufacturing details.
-- **Internal Plant Vault:** Models plant records containing masked node IDs, molecule, dosage form, certification, minimum order quantity (MOQ), and active status.
-- **Request for Quotation (RFQ):** Provides a Request Quote workflow instead of a conventional retail checkout.
-- **Zoho Creator Form Integration:** Opens an embedded RFQ form from the hosted frontend.
-- **Masked Node ID Handling:** Passes the selected node ID through the form URL.
-- **Validation Workflow:** Includes reference logic for positive quantities and active, uniquely matched plant records.
-- **Internal Record Lookup:** Models linking RFQ enquiries to the relevant internal plant record.
-- **Inquiry Tracking:** Includes a New status and automatic inquiry-date configuration in the Creator workflow reference.
+## Key Features
 
-Some features describe the reconstructed workflow and configuration reference; they should not be interpreted as proof that every original Zoho Commerce feature remains deployed and operational.
-
-## Live Demo
-
-**[Open the JollyRx Live Website](https://tanyamishrat044-hue.github.io/JollyRx/)**
-
-The hosted portfolio demo includes a sample B2B catalogue and a Request Quote workflow. Selecting Request Quote opens the connected Zoho Creator RFQ form.
-
-A test submission from the hosted demo was verified in the connected Creator application.
-
-**Important notes:**
-- This is a portfolio demonstration, not the original live Zoho Commerce storefront.
-- The original Zoho Commerce storefront became unavailable and has not been restored.
-- Form availability and submission behavior depend on the connected Zoho Creator application and its permissions.
-- Use dummy test details only. Do not submit real customer or sensitive information.
+- **B2B catalogue interface:** Displays sample plant/product information.
+- **Request Quote workflow:** Provides a quotation request action from the catalogue.
+- **Zoho Creator form integration:** Opens the connected RFQ form from the demo.
+- **Masked node ID handling:** Passes the selected catalogue identifier through URL parameters.
+- **Separate frontend and workflow:** Keeps the portfolio presentation separate from the Creator form.
+- **GitHub Pages deployment:** Makes the demonstration frontend publicly accessible.
+- **Documentation and utility tests:** Includes setup information and tests for supported URL and identifier-handling utilities.
 
 ## Technology Stack
 
-| Layer | Technology |
-| --- | --- |
-| Frontend | HTML, CSS, JavaScript |
-| Public hosting | GitHub Pages |
-| Internal data and forms | Zoho Creator |
-| Workflow logic | Deluge |
-| Integration | Embedded form, URL parameters, DOM customization |
-| Testing | JavaScript utility tests, manual integration verification |
-| Source control | Git and GitHub |
+| Technology | Purpose |
+|---|---|
+| HTML5 | Page structure |
+| CSS3 | Layout and styling |
+| JavaScript | Catalogue interactions and RFQ URL handling |
+| Zoho Creator | Internal catalogue and RFQ form workflow |
+| Deluge | Workflow logic configured in Zoho Creator |
+| Git and GitHub | Version control and source-code hosting |
+| GitHub Pages | Hosting the portfolio demonstration frontend |
+
+Zoho Commerce was used for the original storefront configuration. The original storefront is currently unavailable and is not the live hosting environment for this demo.
 
 ## Architecture
 
-The portfolio demo uses a public-facing frontend to display sample manufacturing nodes. When a buyer requests a quote, the frontend opens an embedded Zoho Creator form associated with the selected node.
+The current demonstration workflow can be represented as follows:
 
 ```mermaid
 flowchart TD
-    A[Buyer] --> B[GitHub Pages Frontend]
-    B --> C[Sample Plant Catalogue]
+    A[Visitor] --> B[GitHub Pages Demo]
+    B --> C[Sample B2B Catalogue]
     C --> D[Request Quote]
-    D --> E[Embedded Zoho Creator RFQ Form]
-    E --> F[Creator Validation and Lookup]
-    F --> G[Internal Plant Vault]
-    F --> H[RFQ Inquiry Record]
+    D --> E[JavaScript URL Handling]
+    E --> F[Zoho Creator RFQ Form]
+    F --> G[RFQ Submission]
+    G --> H[Zoho Creator Application]
 ```
 
-The diagram represents the intended workflow. Actual validation, access permissions, and data relationships depend on the connected Creator configuration.
+The diagram describes the current demonstration flow. It does not represent a restored Zoho Commerce storefront.
 
-**Security consideration:** A masked node ID is an identifier, not an authorization credential. Confidential fields and internal reports must be protected using platform permissions and server-side validation. Hiding UI controls with CSS is not access control.
+## Request Quote Workflow
 
-## Repository Structure
+The RFQ integration follows these steps:
 
-```text
-JollyRx/
-├── commerce/    # Storefront CSS and RFQ JavaScript reference
-├── creator/     # Creator form schema and Deluge workflow references
-├── demo/        # Hosted portfolio demo
-├── docs/        # Setup, architecture and testing documentation
-├── tests/       # JavaScript helper tests
-├── index.html   # GitHub Pages homepage redirect
-├── README.md
-└── package.json
-```
-
-## Run the Demo Locally
-
-You can run the demo locally using Python.
-
-### Prerequisites
-
-- Python 3 installed
-- Git, if cloning the repository
-
-### Steps
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/tanyamishrat044-hue/JollyRx.git
-   ```
-
-2. Enter the project directory:
-
-   ```bash
-   cd JollyRx
-   ```
-
-3. Start a local HTTP server:
-
-   ```bash
-   python -m http.server 8000
-   ```
-
-   On some Windows installations, use `py -m http.server 8000` instead.
-
-4. Open the demo in your browser:
-
-   http://localhost:8000/demo/
-
-Keep the terminal open while using the local demo. Press `Ctrl + C` to stop the server.
-
-The embedded Zoho Creator form still depends on the connected application being available.
-
-## Run Tests
-
-From the repository root, install the project's dependencies if required by the package configuration, then run:
-
-```bash
-npm test
-```
-
-The JavaScript utility tests cover masked node ID extraction, RFQ URL configuration, and query parameter handling.
-
-These tests do not automatically verify the complete Zoho Creator form submission flow or the original Zoho Commerce storefront.
-
-## Deployment and Sharing
-
-The portfolio demo is published using GitHub Pages.
-
-- **Live website:** [JollyRx on GitHub Pages](https://tanyamishrat044-hue.github.io/JollyRx/)
-- **Source code:** [JollyRx on GitHub](https://github.com/tanyamishrat044-hue/JollyRx)
-
-The original Zoho Commerce storefront is currently unavailable and has not been restored. The hosted frontend should therefore be treated as a portfolio demonstration rather than the original production storefront.
-
-## Project Attribution
-
-The original project was developed and configured by Tanya Mishra, with AI-assisted coding and debugging. This repository contains cleaned-up reference code, documentation, utility tests, and a separate portfolio demo.
-
-## Privacy and Licensing
-
-Do not publish client data, credentials, private form links, confidential screenshots, or proprietary assets without authorization.
-
-This repository does not grant an open-source license. All rights remain with their respective owners unless explicitly stated otherwise.
+1. The visitor selects **Request Quote** for a
