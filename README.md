@@ -50,25 +50,38 @@ Public identifiers are not authorization credentials. Confidential fields and in
 - `demo/` — independent, local browser simulation using synthetic data only.
 - `tests/` — automated tests for the JavaScript helper logic.
 
-## Try the local demo
+## Try the Local Demo
 
-This is a portfolio simulation, not the Zoho deployment. It does not save personal information, send requests or contact Zoho.
+This repository includes a local portfolio demo with a sample B2B plant catalog and a Request Quote workflow.
 
-From the repository root:
+The demo embeds a Zoho Creator RFQ form when a user selects **Request Quote**. The form's availability and submission behavior depend on the connected Zoho Creator application.
 
-```sh
+**Important:** This is a portfolio demo, not the original live Zoho Commerce storefront. Use dummy test details when trying the RFQ form. Do not submit real customer or sensitive information.
+
+### Run the Demo Locally
+
+From the repository root, run:
+
+```bash
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/demo/ in your browser.
+Open this address in your browser:
 
-## Run tests
+http://localhost:8000/demo/
 
-Requires Node.js 20 or newer. No npm dependencies.
+Keep the terminal running while using the demo. Stop the server with `Ctrl + C` when finished.
 
-```sh
+### Run Tests
+
+Run the JavaScript utility tests from the repository root:
+
+```bash
 npm test
 ```
+
+The tests cover masked Node ID extraction, URL configuration, and query parameter handling. They do not perform an automated end-to-end test of Zoho Creator form submissions.
+
 
 For Zoho configuration and manual integration tests, see [Setup](docs/setup.md) and [Testing](docs/testing.md).
 
