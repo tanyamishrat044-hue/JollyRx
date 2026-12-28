@@ -4,13 +4,20 @@
 <body>
 <header><span class="brand">JollyRx</span><span>Portfolio simulation</span></header>
 <main>
-<section class="intro"><p class="eyebrow">B2B manufacturing catalogue</p><h1>Explore manufacturing capabilities.</h1><p>Request a quotation using anonymous manufacturing node IDs.</p><aside>Demo only: all records are synthetic. No request is sent or stored, and this is not the hosted Zoho application.</aside></section>
+<section class="intro"><p class="eyebrow">B2B manufacturing catalogue</p><h1>Explore manufacturing capabilities.</h1><p>Request a quotation using anonymous manufacturing node IDs.</p><aside>Demo only: Catalogue data is synthetic. Quote requests are submitted to Zoho Creator for storage. Please do not enter real personal details. This is not the original Zoho Commerce storefront.</aside></section>
 <section aria-label="Catalogue" class="catalog" id="catalog"></section>
-<section class="note"><h2>How the original workflow works</h2><p>Masked catalogue ID → RFQ form → active plant validation → private plant lookup → internal inquiry.</p></section>
+
+<section class="note">
+    <h2>How the original workflow works</h2>
+    <p>Masked catalogue ID &rarr; RFQ form &rarr; active plant validation &rarr; private plant lookup &rarr; internal inquiry.</p>
+</section>
+
 </main>
 <dialog id="rfq" aria-labelledby="quoteTitle">
 <form id="quoteForm">
-<div class="dialog-top"><h2 id="quoteTitle">Request a quote</h2><button type="button" id="close" aria-label="Close dialog">×</button></div>
+
+<div class="dialog-top"><h2 id="quoteTitle">Request a quote</h2><button type="button" id="close" aria-label="Close dialog">&times;</button></div>
+
 <p>Simulated RFQ for a synthetic manufacturing node.</p>
 <label>Masked node ID<input name="node" id="node" required readonly></label>
 <label>Target quantity<input name="quantity" type="number" min="1" step="1" required placeholder="1000"></label>
@@ -18,6 +25,6 @@
 <p id="result" role="status" aria-live="polite"></p>
 </form>
 </dialog>
-<footer>JollyRx · Source reference and standalone demo</footer>
+<footer>JollyRx &mdash; Source reference and standalone demo</footer>
 <script src="../commerce/rfq-utils.js"></script><script src="demo.js"></script>
 </body></html>
